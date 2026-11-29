@@ -130,20 +130,8 @@ Constrained-random regressions were run over multiple seeds and merged into a si
 
 <img width="1745" height="1143" alt="coverage summary" src="https://github.com/user-attachments/assets/19648f4f-5426-4211-87d6-b14afb8baac8" />
 
-| Coverage Type        | Result      |
-|----------------------|-------------|
-| Functional Coverage  | 100%        |
-| Statement            | 97.14%      |
-| Branch               | 96.61%      |
-| FEC Expression       | 100%        |
-| FEC Condition        | 95.23%      |
-| Toggle               | 66.69%      |
-| FSM (States / Trans) | 100% / 100% |
-| Assertions           | 100% passing |
-| **Total (average across coverage types)** | **94.46%** |
-
 ### SystemVerilog Assertions
 Protocol assertions are bound to the DUT and check HTRANS behavior during wait states and BUSY/SEQ sequencing. All assertions are covered and pass across the merged regression.
 
 ### Toggle Coverage
-Toggle coverage is the lowest metric. Some of the gap comes from bits that are constant or unused in the RTL, for example upper address bits beyond the supported range and tied-off control bits. The remainder reflects limited address and data variety in the regression, and widening the randomization is the next step.
+Toggle coverage is the lowest metric. Some of the gap comes from bits that are constant or unused in the RTL, for example upper address bits beyond the supported range and tied-off control bits. The remainder reflects limited address and data variety in the regression, and widening the randomization is the next step.Toggle coverage optimization is in progress (wider address/data randomization, justified exclusions for constant bits).
