@@ -29,10 +29,19 @@ module ahb_master_top(
 );
 
 wire [2:0] state,next;
-//wire burst_done;
+reg [2:0] hburst_q, hsize_q;
+always @(posedge hclk or negedge hresetn) begin
+    if (!hresetn) begin
+        hburst_q <= 3'b000;
+        hsize_q  <= 3'b000;
+  end else if (state == 3'b000 && start) begin
+  		hburst_q <= hburst;
+        hsize_q  <= hsize;
+    end
+end
 
-assign hburst_out = hburst;
-assign hsize_out  = hsize;
+assign hburst_out = hburst_q;
+assign hsize_out  = hsize_q;
 
 ahb_addr_gen u_addr_gen(
     .hclk(hclk),
@@ -41,8 +50,8 @@ ahb_addr_gen u_addr_gen(
     .state(state),
     .base_addr(base_addr),
     .hready(hready),
-    .hburst(hburst),
-    .hsize(hsize),
+    .hburst(hburst_q),
+    .hsize(hsize_q),
     .burst_done(burst_done),
     .haddr(haddr)
 );
@@ -52,7 +61,7 @@ ahb_burst_ctrl u_burst_ctrl(
     .hresetn(hresetn),
     .start(start),
     .hready(hready),
-    .hburst(hburst),
+    .hburst(hburst_q),
     .fsm_state(state),
     .next(next),
     .burst_done(burst_done)
@@ -67,7 +76,7 @@ ahb_master_fsm u_fsm(
     .hresp(hresp),
     .hrdata(hrdata),
     .hready(hready),
-    .hburst(hburst),
+    .hburst(hburst_q),
     .start(start),
     .hwrite_in(hwrite_in),
     .wr_data(wr_data),

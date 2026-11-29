@@ -22,27 +22,19 @@ class ahb_tx;
     bit [1:0]  htrans;
 
     bit [2:0]  hburst_out;
-    bit        burst_done;
+    bit        burst_done;	
 
    // bit [2:0]  hsize_out;
 
     int total_beats;
 
-    constraint c_addr_aligned {
-        base_addr[1:0] == 2'b00;
-    }
+    //constraint c_addr_aligned {
+   ///     base_addr[1:0] == 2'b00;
+   // }
 
-    constraint burst {
-        hburst inside {
-            3'b010, // WRAP4
-            3'b011, // INCR4
-            3'b100, // WRAP8
-            3'b101, // INCR8
-            3'b110, // WRAP16
-            3'b111  // INCR16
-        };
-    }
-
+    constraint burst { hburst inside {[3'b000:3'b111]}; }   // allow SINGLE and INCR too
+	constraint c_size { hsize inside {[0:2]}; }             // byte / halfword / word only
+	constraint c_resp { hresp inside {2'b00, 2'b01}; }      // OKAY / ERROR only
     function void post_randomize();
 
         case(hburst)

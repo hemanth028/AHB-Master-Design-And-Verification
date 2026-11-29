@@ -45,26 +45,22 @@ always #5 hclk = ~hclk;
 
 integer cycle;
 
-always @(posedge hclk)
-begin
+always @(posedge hclk)begin
     cycle = cycle + 1;
 
-    $display(
-    "Cycle=%0d STATE=%0d HTRANS=%b HADDR=%h HWDATA=%h WR_DATA=%h",
-    cycle,
-    dut.state,
-    htrans,
-    haddr,
-    hwdata,
-    wr_data
-    );
-end
+    $display("Cycle=%0d STATE=%0d HTRANS=%b HADDR=%h HWDATA=%h WR_DATA=%h",cycle,dut.state,htrans,haddr,hwdata,wr_data);
+	end
 
-initial
-begin
+initial begin
+    hclk    = 0;
+    hresetn = 1'b1;
+    #1  hresetn = 1'b0;
+    #11 hresetn = 1'b1;
+end
+initial begin
     cycle = 0;
 
-    hclk      = 0;
+    //hclk      = 0;
     hresetn   = 0;
     hready    = 1;
     hresp     = 2'b00;
@@ -81,33 +77,27 @@ begin
     wr_data   = 32'h11111111;
     hrdata    = 32'h0;
 
-    //---------------- RESET ----------------//
-    #20;
-    hresetn = 1;
-
-    //---------------- START BURST ----------//
-    @(posedge hclk);
+    //--------- START BURST ---------
+	@(posedge hclk);
     start = 1;
-
     @(posedge hclk);
     start = 0;
-
-    //---------------- DATA -----------------//
+    //--------- DATA ----------
     @(posedge hclk);
     wr_data = 32'h22222222;
-
     @(posedge hclk);
     wr_data = 32'h33333333;
-
     @(posedge hclk);
     wr_data = 32'h44444444;
-
     @(posedge hclk);
     wr_data = 32'h55555555;
-
-    //---------------- END ------------------//
+    //-------- END --------
+	
     #50;
-    $finish;
+	wait(ahb_common::gen_done);
+	while (gen2bfm.num() > 0) @(posedge hclk);   
+	repeat (100) @(posedge hclk);            
+	$finish;
 end
 
 endmodule

@@ -39,9 +39,12 @@ class ahb_mon;
                     tx.burst_done = vif.burst_done;
 				//	tx.hwrite	  =vif.hwrite;
                     prev_addr = vif.haddr;
+					tx.hsize  = vif.hsize_out;
+					tx.hwrite = vif.hwrite;
                    // tx.print("MONITOR_CAPTURE");
+				   	tx.hsize = vif.hsize_out; 
                     mon2sbd.put(tx);
-
+					mon2cov.put(tx);
                     tx.print("MON");
 
                 end
