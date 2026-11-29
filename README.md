@@ -126,4 +126,26 @@ The design is split into three decoupled, modular RTL blocks coordinated by a to
 | HREADY wait-state insertion      | ✅ Pass |(with fixed values  of hready in bfm)
 | HRESP ERROR handling             | ✅ Pass |
 
+---
 
+## Coverage Results
+
+Constrained-random regressions were run over multiple seeds, and the results were merged into a single database.
+
+| Coverage Type        | Result  |
+|----------------------|---------|
+| Functional Coverage  | 100%    |
+| Statement            | 97.14%  |
+| Branch               | 96.61%  |
+| FEC Expression       | 100%    |
+| FEC Condition        | 95.23%  |
+| Toggle               | 66.69%  |
+| FSM (States / Trans) | 100% / 100% |
+| Assertions           | 100% (20/20 passing) |
+| **Total**            | **94.46%** |
+
+### SystemVerilog Assertions
+Protocol checks are bound to the DUT and cover HTRANS behavior during wait states and BUSY/SEQ sequencing. All assertions are covered and pass across the merged regression.
+
+### Toggle Coverage Note
+Toggle coverage is lower than the other metrics because some signals cannot toggle by design, such as fixed or tied-off bits (for example `HBURST[0]`) and bits unused in the supported configuration. These cannot be exercised with legal stimulus, so they are not a stimulus gap.
